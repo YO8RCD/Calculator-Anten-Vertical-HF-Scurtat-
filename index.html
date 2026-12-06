@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator Antenă Verticală HF Scurtată – YO8RCD</title>
+  <style>
+    body {
+      background-color: #eef2f7;
+      margin: 0;
+      padding: 15px;
+    }
+    .vert-widget {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 680px;
+      margin: 20px auto;
+      background: #ffffff;
+      border: 1px solid #d1d9e6;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      color: #2c3e50;
+    }
+    .vert-header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .vert-header h3 {
+      margin: 0;
+      font-size: 1.25em;
+      letter-spacing: 0.5px;
+    }
+    .vert-header p {
+      margin: 5px 0 0;
+      font-size: 0.85em;
+      opacity: 0.92;
+    }
+    .vert-body {
+      padding: 20px;
+    }
+    .vert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    @media (max-width: 520px) {
+      .vert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .vert-field {
+      display: flex;
+      flex-direction: column;
+    }
+    .vert-field label {
+      font-size: 0.85em;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #34495e;
+    }
+    .vert-field select,
+    .vert-field input {
+      padding: 9px 11px;
+      border: 1px solid #bdc3c7;
+      border-radius: 6px;
+      font-size: 0.95em;
+      background: #f9fbfc;
+      color: #2c3e50;
+      transition: border-color 0.2s;
+    }
+    .vert-field select:focus,
+    .vert-field input:focus {
+      outline: none;
+      border-color: #2a5298;
+      background: #ffffff;
+    }
+    .vert-results {
+      background: #f4f7fb;
+      border: 1px solid #dce4f0;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+    .vert-results-title {
+      font-size: 0.9em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1e3c72;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #dce4f0;
+      padding-bottom: 6px;
+    }
+    .vert-res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .vert-res-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .vert-card {
+      background: #ffffff;
+      border-left: 4px solid #2a5298;
+      padding: 10px 12px;
+      border-radius: 5px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .vert-card.highlight {
+      border-left-color: #e67e22;
+    }
+    .vert-card-label {
+      font-size: 0.8em;
+      color: #7f8c8d;
+      display: block;
+    }
+    .vert-card-value {
+      font-size: 1.15em;
+      font-weight: 700;
+      color: #1e3c72;
+      margin-top: 2px;
+      display: block;
+    }
+    .vert-card.highlight .vert-card-value {
+      color: #d35400;
+    }
+    .vert-card-sub {
+      font-size: 0.78em;
+      color: #5d6d7e;
+      margin-top: 3px;
+      display: block;
+    }
+    .vert-diagram {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 1px solid #e1e8ed;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .vert-diagram svg {
+      width: 100%;
+      height: auto;
+      max-height: 215px;
+    }
+    .vert-note {
+      font-size: 0.8em;
+      color: #5d6d7e;
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+
+<div class="vert-widget" id="vertCalc">
+  <div class="vert-header">
+    <h3>Calculator Antenă Verticală HF Scurtată</h3>
+    <p>Estimare bobină de încărcare, raport față de λ/4 și contrapondere</p>
+    <p>by YO8RCD</p>
+  </div>
+
+  <div class="vert-body">
+    <div class="vert-grid">
+      <div class="vert-field">
+        <label for="vt-band">1. Selectează Banda HF:</label>
+        <select id="vt-band" onchange="updateFreqFromBand()">
+          <option value="3.650">80m (3.500 – 3.800 MHz)</option>
+          <option value="5.355">60m (5.351 – 5.366 MHz)</option>
+          <option value="7.100" selected>40m (7.000 – 7.200 MHz)</option>
+          <option value="10.125">30m WARC (10.100 – 10.150 MHz)</option>
+          <option value="14.175">20m (14.000 – 14.350 MHz)</option>
+          <option value="18.118">17m WARC (18.068 – 18.168 MHz)</option>
+          <option value="21.225">15m (21.000 – 21.450 MHz)</option>
+          <option value="24.940">12m WARC (24.890 – 24.990 MHz)</option>
+          <option value="28.500">10m (28.000 – 29.700 MHz)</option>
+          <option value="custom">Frecvență personalizată...</option>
+        </select>
+      </div>
+
+      <div class="vert-field">
+        <label for="vt-freq">2. Frecvența centrală (MHz):</label>
+        <input id="vt-freq" max="60" min="1.8" oninput="onCustomFreq()" step="0.005" type="number" value="7.100">
+      </div>
+
+      <div class="vert-field">
+        <label for="vt-height">3. Înălțime radiator disponibilă (m):</label>
+        <input id="vt-height" max="30" min="0.5" oninput="calculateVertical()" step="0.1" type="number" value="5.0">
+      </div>
+
+      <div class="vert-field">
+        <label for="vt-loading">4. Poziție bobină încărcare:</label>
+        <select id="vt-loading" onchange="calculateVertical()">
+          <option value="base" selected>La bază (Base loading — reglaj facil)</option>
+          <option value="center">La mijloc (Center loading — randament mai bun)</option>
+        </select>
+      </div>
+
+      <div class="vert-field">
+        <label for="vt-coil-dia">5. Diametru bobină air-core (cm):</label>
+        <input id="vt-coil-dia" max="25" min="2" oninput="calculateVertical()" step="0.5" type="number" value="6.0">
+      </div>
+
+      <div class="vert-field">
+        <label for="vt-pitch">6. Pasul spirelor (mm, centru la centru):</label>
+        <input id="vt-pitch" max="20" min="1.5" oninput="calculateVertical()" step="0.5" type="number" value="4.0">
+      </div>
+    </div>
+
+    <div class="vert-results">
+      <div class="vert-results-title">Rezultate orientative pentru <span id="res-freq-label">7.100 MHz</span>:</div>
+      <div class="vert-res-grid">
+        <div class="vert-card">
+          <span class="vert-card-label">Verticală λ/4 teoretică (vf. 0.95)</span>
+          <span class="vert-card-value" id="res-quarter">10.04 m</span>
+          <span class="vert-card-sub" id="res-ratio">Înălțime curentă: 49.8% din λ/4</span>
+        </div>
+        <div class="vert-card highlight">
+          <span class="vert-card-label">Inductanță bobină estimată</span>
+          <span class="vert-card-value" id="res-inductance">8.45 µH</span>
+          <span class="vert-card-sub" id="res-reactance">Reactanță XL ≈ 377 Ω</span>
+        </div>
+        <div class="vert-card">
+          <span class="vert-card-label">Spire estimate (air-core)</span>
+          <span class="vert-card-value" id="res-turns">~16.5 spire</span>
+          <span class="vert-card-sub" id="res-coil-len">Lungime bobină ≈ 6.6 cm</span>
+        </div>
+        <div class="vert-card">
+          <span class="vert-card-label">Contrapondere λ/4 (sau 2 × λ/8)</span>
+          <span class="vert-card-value" id="res-counterpoise">10.04 m</span>
+          <span class="vert-card-sub" id="res-half-cp">Alternativ 2 × λ/8: 5.02 m fiecare</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vert-diagram">
+      <svg viewBox="0 0 640 205" xmlns="http://www.w3.org/2000/svg">
+        <!-- Linia de sol / bază -->
+        <line stroke="#7f8c8d" stroke-width="2.5" x1="40" x2="600" y1="162" y2="162" />
+        <rect fill="#ecf0f1" height="26" width="560" x="40" y="163" />
+        <text fill="#5d6d7e" font-size="10.5" font-weight="bold" text-anchor="middle" x="320" y="180">SOL / BAZĂ ANTENA — Alimentare 50 Ω + Contrapondere</text>
+
+        <!-- Punct de alimentare -->
+        <circle cx="240" cy="162" fill="#e67e22" r="6" />
+        <text fill="#2c3e50" font-size="10" font-weight="bold" text-anchor="middle" x="240" y="150">Feed 50 Ω</text>
+
+        <!-- Cablu de alimentare -->
+        <line stroke="#2c3e50" stroke-dasharray="4,3" stroke-width="2.5" x1="240" x2="240" y1="168" y2="196" />
+        <text fill="#2c3e50" font-size="9.5" text-anchor="start" x="250" y="193">Coax 50 Ω (cu șoc RF la bază)</text>
+
+        <!-- Contrapondere spre stânga -->
+        <line stroke="#2980b9" stroke-width="3" x1="234" x2="65" y1="162" y2="162" />
+        <polygon fill="#2980b9" points="65,158 55,162 65,166" />
+        <text fill="#1e3c72" font-size="10.5" font-weight="bold" id="svg-cp-label" text-anchor="middle" x="145" y="132">Contrapondere: 10.04 m</text>
+
+        <!-- Radiator vertical -->
+        <line stroke="#1e3c72" stroke-width="4" x1="240" x2="240" y1="32" y2="156" />
+        <circle cx="240" cy="32" fill="#1e3c72" r="4" />
+
+        <!-- Bobină de încărcare (poziția se actualizează din JS) -->
+        <g id="svg-coil-group" transform="translate(240, 128)">
+          <rect fill="#ffffff" height="22" rx="4" stroke="#d35400" stroke-width="2.5" width="34" x="-17" y="-11" />
+          <path d="M -12 -6 Q 0 -13 12 -6 Q 0 1 -12 6 Q 0 13 12 6" fill="none" stroke="#d35400" stroke-width="2" />
+        </g>
+
+        <!-- Etichete dreapta -->
+        <text fill="#1e3c72" font-size="11.5" font-weight="bold" id="svg-h-label" text-anchor="start" x="275" y="48">Înălțime h: 5.00 m</text>
+        <text fill="#5d6d7e" font-size="10" id="svg-q-label" text-anchor="start" x="275" y="66">λ/4 teoretic: 10.04 m</text>
+        <text fill="#d35400" font-size="11.5" font-weight="bold" id="svg-l-label" text-anchor="start" x="275" y="96">Bobină: 8.45 µH (~16.5 sp.)</text>
+        <text fill="#555555" font-size="10" id="svg-pos-label" text-anchor="start" x="275" y="114">Poziție: la bază</text>
+      </svg>
+    </div>
+
+    <div class="vert-note">
+      <strong>Notă practică:</strong> Formula inductanței este o estimare inginerească orientativă pentru o verticală scurtată (cu factor de corecție în funcție de poziția bobinei și raportul $h/(\lambda/4)$). Când radiatorul este mult mai scurt decât $\lambda/4$, rezistența de radiație scade, iar pierderile din bobină și din sol/contrapondere devin mai vizibile. Folosește întotdeauna <strong>NanoVNA</strong> sau un analizor de antenă pentru acordajul final prin ajustarea spirelor și a contraponderii, și adaugă un șoc RF / balun de curent la punctul de alimentare.
+    </div>
+  </div>
+</div>
+
+<script>
+  function updateFreqFromBand() {
+    const bandSelect = document.getElementById('vt-band');
+    const freqInput = document.getElementById('vt-freq');
+    if (bandSelect.value !== 'custom') {
+      freqInput.value = parseFloat(bandSelect.value).toFixed(3);
+    }
+    calculateVertical();
+  }
+
+  function onCustomFreq() {
+    document.getElementById('vt-band').value = 'custom';
+    calculateVertical();
+  }
+
+  function calculateVertical() {
+    const f = parseFloat(document.getElementById('vt-freq').value);
+    const h = parseFloat(document.getElementById('vt-height').value);
+    const loadingPos = document.getElementById('vt-loading').value;
+    const diaCm = parseFloat(document.getElementById('vt-coil-dia').value);
+    const pitchMm = parseFloat(document.getElementById('vt-pitch').value);
+
+    if (isNaN(f) || f <= 0 || isNaN(h) || h <= 0 || isNaN(diaCm) || diaCm <= 0 || isNaN(pitchMm) || pitchMm <= 0) {
+      return;
+    }
+
+    // Lungime de undă și sfert de undă (cu factor de scurtare de capăt ~0.95)
+    const quarterWave = (300 / f) * 0.25 * 0.95;
+    const ratio = h / quarterWave;
+    const ratioPercent = ratio * 100;
+
+    // Estimare reactanță necesară pentru a compensa scurtarea verticalei:
+    // Cu cât radiatorul este mai scurt față de λ/4, cu atât reactanța capacitivă este mai mare.
+    // Bobina la mijloc (center loading) este mai eficientă decât la bază (base loading).
+    const clampedRatio = Math.min(Math.max(ratio, 0.08), 0.98);
+    const baseReactance = 260 * Math.pow(1 - clampedRatio, 1.35) / clampedRatio;
+    const posFactor = loadingPos === 'center' ? 0.78 : 1.0;
+    const xl = Math.max(5, baseReactance * posFactor);
+
+    // Inductanța L (uH) = XL / (2 * pi * f_MHz)
+    const inductanceUh = xl / (2 * Math.PI * f);
+
+    // Estimare număr de spire pe bobină air-core (formula Wheeler simplificată):
+    // L(uH) ≈ (r_cm^2 * N^2) / (22.8 * r_cm + 25.4 * len_cm), unde len_cm = N * (pitchMm / 10)
+    const rCm = diaCm / 2;
+    const pitchCm = pitchMm / 10;
+    // Rezolvăm iterativ N pentru inductanța dorită
+    let turns = 1;
+    for (let i = 0; i < 60; i++) {
+      const lenCm = Math.max(0.2, turns * pitchCm);
+      const lEst = (rCm * rCm * turns * turns) / (22.8 * rCm + 25.4 * lenCm);
+      if (lEst >= inductanceUh) break;
+      turns += 0.25;
+    }
+    const coilLenCm = turns * pitchCm;
+
+    // Contrapondere orientativă
+    const counterpoise = quarterWave;
+    const halfCp = counterpoise / 2;
+
+    document.getElementById('res-freq-label').textContent = f.toFixed(3) + ' MHz';
+    document.getElementById('res-quarter').textContent = quarterWave.toFixed(2) + ' m';
+    document.getElementById('res-ratio').textContent =
+      ratio >= 1
+        ? 'Radiatorul atinge sau depășește λ/4 (bobină minimă)'
+        : 'Înălțime curentă: ' + ratioPercent.toFixed(1) + '% din λ/4';
+
+    if (ratio >= 1) {
+      document.getElementById('res-inductance').textContent = '0.00 µH';
+      document.getElementById('res-reactance').textContent = 'Nu necesită bobină de încărcare';
+      document.getElementById('res-turns').textContent = '0 spire';
+      document.getElementById('res-coil-len').textContent = '—';
+    } else {
+      document.getElementById('res-inductance').textContent = inductanceUh.toFixed(2) + ' µH';
+      document.getElementById('res-reactance').textContent = 'Reactanță XL ≈ ' + xl.toFixed(0) + ' Ω';
+      document.getElementById('res-turns').textContent = '~' + turns.toFixed(1) + ' spire';
+      document.getElementById('res-coil-len').textContent = 'Lungime bobină ≈ ' + coilLenCm.toFixed(1) + ' cm';
+    }
+
+    document.getElementById('res-counterpoise').textContent = counterpoise.toFixed(2) + ' m';
+    document.getElementById('res-half-cp').textContent = 'Alternativ 2 × λ/8: ' + halfCp.toFixed(2) + ' m fiecare';
+
+    // Actualizare SVG
+    const coilGroup = document.getElementById('svg-coil-group');
+    if (ratio >= 1) {
+      coilGroup.style.display = 'none';
+    } else {
+      coilGroup.style.display = 'inline';
+      const yPos = loadingPos === 'center' ? 94 : 134;
+      coilGroup.setAttribute('transform', 'translate(240, ' + yPos + ')');
+    }
+
+    document.getElementById('svg-cp-label').textContent = 'Contrapondere: ' + counterpoise.toFixed(2) + ' m';
+    document.getElementById('svg-h-label').textContent = 'Înălțime h: ' + h.toFixed(2) + ' m';
+    document.getElementById('svg-q-label').textContent = 'λ/4 teoretic: ' + quarterWave.toFixed(2) + ' m';
+    document.getElementById('svg-l-label').textContent =
+      ratio >= 1
+        ? 'Fără bobină necesară'
+        : 'Bobină: ' + inductanceUh.toFixed(2) + ' µH (~' + turns.toFixed(1) + ' sp.)';
+    document.getElementById('svg-pos-label').textContent =
+      'Poziție: ' + (loadingPos === 'center' ? 'la mijloc' : 'la bază');
+  }
+
+  window.addEventListener('DOMContentLoaded', calculateVertical);
+</script>
+
+</body>
+</html>
