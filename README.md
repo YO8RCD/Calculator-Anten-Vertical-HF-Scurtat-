@@ -3,6 +3,8 @@
 
 Calculator web interactiv (HTML, CSS și JavaScript) pentru estimarea parametrilor unei antene verticale scurtate în benzile HF: lungimea teoretică $\lambda/4$, inductanța bobinei de încărcare (*base loading* sau *center loading*), numărul estimat de spire *air-core*, lungimea bobinei și contraponderea.
 
+Calculatorul este disponibil online la adresa: https://yo8rcd.github.io/Calculator-Anten-Vertical-HF-Scurtat-/
+
 ## Conținut
 
 - Selecție benzi HF și frecvență personalizată (MHz).
@@ -10,7 +12,7 @@ Calculator web interactiv (HTML, CSS și JavaScript) pentru estimarea parametril
 - Calcul orientativ pentru $\lambda/4$, inductanță ($\mu\text{H}$), reactanță $X_L$, spire, lungimea bobinei și contrapondere ($\lambda/4$ sau `2 × λ/8`).
 - Schemă SVG actualizată dinamic.
 
-- Calculatorul este disponibil online si la adresa: https://yo8rcd.github.io/Calculator-Anten-Vertical-HF-Scurtat-/
+
 
 ## Autor
 
