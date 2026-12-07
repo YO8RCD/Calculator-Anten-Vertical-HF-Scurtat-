@@ -32,6 +32,8 @@ Interactive web calculator (HTML, CSS, and JavaScript) for estimating the parame
 - Rough estimates for $\lambda/4$, inductance ($\mu\text{H}$), reactance $X_L$, turns, coil length, and counterpoise ($\lambda/4$ or `2 × λ/8`).
 - Dynamically updated SVG diagram.
 
+  The calculator is available online at: https://yo8rcd.github.io/Calculator-Anten-Vertical-HF-Scurtat-/
+
 ## Technical Formulas
 
 Let $f$ be the operating frequency in $\text{MHz}$, $h$ the physical radiator height in $\text{m}$, $D$ the air-core coil diameter in $\text{cm}$, and $p$ the center-to-center turn pitch in $\text{cm}$.
