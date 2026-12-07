@@ -19,8 +19,13 @@ https://yo8rcd.github.io/Calculator-Anten-Vertical-HF-Scurtat-/
 
 YO8RCD
 
+## Licență
 
+Acest proiect este licențiat sub licența **MIT** — consultați fișierul `LICENSE` din depozit pentru detalii complete.
 ----------------------------------------------------------------------------------------------------------------------------------------
+
+
+
 #EN
 # Shortened HF Vertical Antenna Calculator – YO8RCD
 
@@ -54,3 +59,7 @@ $$L_{\text{est}}(N) = \frac{R^2 N^2}{22.8 R + 25.4 \ell} \text{ [}\mu\text{H}\te
 ## Author
 
 YO8RCD
+
+## License
+
+This project is licensed under the **MIT** license — see the `LICENSE` file in the repository for full details.
