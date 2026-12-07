@@ -1,3 +1,4 @@
+#RO
 # Calculator Antenă Verticală HF Scurtată – YO8RCD
 
 Calculator web interactiv (HTML, CSS și JavaScript) pentru estimarea parametrilor unei antene verticale scurtate în benzile HF: lungimea teoretică $\lambda/4$, inductanța bobinei de încărcare (*base loading* sau *center loading*), numărul estimat de spire *air-core*, lungimea bobinei și contraponderea.
@@ -13,7 +14,7 @@ Calculator web interactiv (HTML, CSS și JavaScript) pentru estimarea parametril
 
 YO8RCD
 
-
+#EN
 # Shortened HF Vertical Antenna Calculator – YO8RCD
 
 Interactive web calculator (HTML, CSS, and JavaScript) for estimating the parameters of a shortened vertical antenna across HF bands: theoretical $\lambda/4$ length, loading coil inductance (*base loading* or *center loading*), estimated *air-core* turns, coil length, and counterpoise.
@@ -24,6 +25,26 @@ Interactive web calculator (HTML, CSS, and JavaScript) for estimating the parame
 - Configuration for radiator height, coil position, *air-core* diameter, and turn pitch.
 - Rough estimates for $\lambda/4$, inductance ($\mu\text{H}$), reactance $X_L$, turns, coil length, and counterpoise ($\lambda/4$ or `2 × λ/8`).
 - Dynamically updated SVG diagram.
+
+## Technical Formulas
+
+Let $f$ be the operating frequency in $\text{MHz}$, $h$ the physical radiator height in $\text{m}$, $D$ the air-core coil diameter in $\text{cm}$, and $p$ the center-to-center turn pitch in $\text{cm}$.
+
+- **Quarter-wave vertical length** (velocity factor $0.95$):
+
+$$L_{\lambda/4} = \frac{300}{f} \times 0.25 \times 0.95 \text{ [m]}$$
+
+- **Loading reactance** (with clamped height ratio $r_c = \operatorname{clamp}(h / L_{\lambda/4},\; 0.08,\; 0.98)$ and position factor $k_{\text{pos}} = 1.0$ for base loading or $k_{\text{pos}} = 0.78$ for center loading):
+
+$$X_L = \max\!\left(5,\; k_{\text{pos}} \cdot 260 \cdot \frac{(1 - r_c)^{1.35}}{r_c}\right) \text{ [}\Omega\text{]}$$
+
+- **Required inductance**:
+
+$$L = \frac{X_L}{2 \pi f} \text{ [}\mu\text{H}\text{]}$$
+
+- **Air-core coil turns and length** (with coil radius $R = D / 2$ in $\text{cm}$ and coil length $\ell = N \cdot p$ in $\text{cm}$, where $N$ is solved iteratively until $L_{\text{est}}(N) \ge L$):
+
+$$L_{\text{est}}(N) = \frac{R^2 N^2}{22.8 R + 25.4 \ell} \text{ [}\mu\text{H}\text{]}$$
 
 ## Author
 
