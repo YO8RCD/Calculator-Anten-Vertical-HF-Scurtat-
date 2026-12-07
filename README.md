@@ -10,6 +10,8 @@ Calculator web interactiv (HTML, CSS și JavaScript) pentru estimarea parametril
 - Calcul orientativ pentru $\lambda/4$, inductanță ($\mu\text{H}$), reactanță $X_L$, spire, lungimea bobinei și contrapondere ($\lambda/4$ sau `2 × λ/8`).
 - Schemă SVG actualizată dinamic.
 
+- Calculatorul este disponibil online si la adresa: https://yo8rcd.github.io/Calculator-Anten-Vertical-HF-Scurtat-/
+
 ## Autor
 
 YO8RCD
@@ -35,10 +37,6 @@ Let $f$ be the operating frequency in $\text{MHz}$, $h$ the physical radiator he
 - **Quarter-wave vertical length** (velocity factor $0.95$):
 
 $$L_{\lambda/4} = \frac{300}{f} \times 0.25 \times 0.95 \text{ [m]}$$
-
-- **Loading reactance** (with clamped height ratio $r_c = \operatorname{clamp}(h / L_{\lambda/4},\; 0.08,\; 0.98)$ and position factor $k_{\text{pos}} = 1.0$ for base loading or $k_{\text{pos}} = 0.78$ for center loading):
-
-$$X_L = \max\!\left(5,\; k_{\text{pos}} \cdot 260 \cdot \frac{(1 - r_c)^{1.35}}{r_c}\right) \text{ [}\Omega\text{]}$$
 
 - **Required inductance**:
 
