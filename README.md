@@ -12,3 +12,19 @@ Calculator web interactiv (HTML, CSS și JavaScript) pentru estimarea parametril
 ## Autor
 
 YO8RCD
+
+
+# Shortened HF Vertical Antenna Calculator – YO8RCD
+
+Interactive web calculator (HTML, CSS, and JavaScript) for estimating the parameters of a shortened vertical antenna across HF bands: theoretical $\lambda/4$ length, loading coil inductance (*base loading* or *center loading*), estimated *air-core* turns, coil length, and counterpoise.
+
+## Contents
+
+- HF band selection and custom frequency input (MHz).
+- Configuration for radiator height, coil position, *air-core* diameter, and turn pitch.
+- Rough estimates for $\lambda/4$, inductance ($\mu\text{H}$), reactance $X_L$, turns, coil length, and counterpoise ($\lambda/4$ or `2 × λ/8`).
+- Dynamically updated SVG diagram.
+
+## Author
+
+YO8RCD
