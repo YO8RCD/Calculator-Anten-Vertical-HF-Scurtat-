@@ -14,6 +14,8 @@ Calculator web interactiv (HTML, CSS și JavaScript) pentru estimarea parametril
 
 YO8RCD
 
+
+----------------------------------------------------------------------------------------------------------------------------------------
 #EN
 # Shortened HF Vertical Antenna Calculator – YO8RCD
 
